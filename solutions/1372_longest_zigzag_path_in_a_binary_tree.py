@@ -7,10 +7,12 @@
 class Solution:
     def __init__(self):
         self.ans = 0
+
     def longestZigZag(self, root: Optional[TreeNode]) -> int:
 
         def helper(node, cur, came_from_right):
-            if not node: return
+            if not node:
+                return
 
             self.ans = max(self.ans, cur)
 
@@ -21,8 +23,9 @@ class Solution:
                 helper(node.right, cur + 1, True)
                 helper(node.left, 1, False)
 
-        if not root: return 0
+        if not root:
+            return 0
         helper(root.left, 0, False)
         helper(root.right, 0, True)
 
-        return self.ans 
+        return self.ans
